@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samuel Isatheo Farallesa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#f4f4f1;
+  --cream2:#eeecea;
+  --ink:#111110;
+  --mid:#6b6860;
+  --line:#dddbd6;
+  --blue:#4b705e;
+  --blue-l:#e5eee8;
+  --gold:#c8963a;
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth;scrollbar-color:var(--line) var(--cream)}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.6}
+
+/* CURSOR */
+.cur,.cur-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+.cur{width:7px;height:7px;background:var(--ink);transition:transform .1s}
+.cur-ring{width:30px;height:30px;border:1px solid var(--ink);opacity:.45;transition:transform .4s ease,width .25s,height .25s,border-color .25s}
+.cur-ring.hov{width:46px;height:46px;border-color:var(--ink)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:60px;background:color-mix(in srgb,var(--cream) 82%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1rem;letter-spacing:-.01em}
+.nav-links{list-style:none;display:flex;gap:2rem}
+.nav-links a{font-size:13px;color:var(--mid);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-pill{padding:8px 20px;background:var(--ink);color:var(--white);border-radius:100px;font-size:13px;font-weight:500;text-decoration:none;transition:opacity .2s}
+.nav-pill:hover{opacity:.8}
+
+/* HERO */
+#hero{background:var(--cream);min-height:100vh;display:grid;grid-template-columns:1fr minmax(420px,36vw);padding-top:60px;position:relative;overflow:hidden}
+
+
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:4rem 3rem 4rem 3rem;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mid);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2rem}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.hero-hello{font-size:14px;color:var(--mid);margin-bottom:.4rem}
+.hero-name{font-family:'DM Serif Display',serif;font-size:clamp(2.8rem,6vw,5rem);line-height:.95;letter-spacing:-.03em;margin-bottom:1.5rem}
+.hero-name em{font-style:italic;color:var(--mid)}
+
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2rem}
+.hero-chip{padding:6px 14px;border:1px solid var(--line);border-radius:100px;font-size:12px;font-weight:500;color:var(--mid);background:var(--white)}
+.hero-chip.blue{background:var(--blue-l);border-color:#bcd2c3;color:var(--blue)}
+
+.hero-desc{font-size:15px;font-weight:300;color:var(--mid);line-height:1.8;max-width:440px;margin-bottom:2.5rem}
+
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:3rem}
+.btn-ink{padding:12px 26px;background:var(--ink);color:var(--white);border-radius:100px;font-size:14px;font-weight:500;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-ink:hover{opacity:.82;transform:translateY(-1px)}
+.btn-out{padding:12px 26px;border:1px solid var(--line);border-radius:100px;font-size:14px;color:var(--ink);text-decoration:none;transition:all .2s}
+.btn-out:hover{border-color:var(--ink);transform:translateY(-1px)}
+
+.hero-stats{display:flex;gap:2.5rem;padding-top:2rem;border-top:1px solid var(--line)}
+.hs-num{font-family:'DM Serif Display',serif;font-size:2.2rem;letter-spacing:-.03em;line-height:1}
+.hs-lbl{font-size:11px;color:var(--mid);margin-top:3px}
+
+/* HERO RIGHT — photo */
+.hero-right{position:relative;background:transparent;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.hero-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(95,130,112,.06) 0%,transparent 70%)}
+
+.photo-wrap{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.photo-placeholder{
+  width:300px;height:420px;
+  background:linear-gradient(160deg,var(--line) 0%,var(--cream2) 100%);
+  border-radius:20px 20px 0 0;
+  border:1px solid var(--line);border-bottom:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  position:relative;overflow:hidden;
+}
+.photo-placeholder::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to top,var(--cream2),transparent)}
+.photo-icon{font-size:3rem;position:relative;z-index:1}
+.photo-hint{font-size:12px;color:var(--mid);text-align:center;position:relative;z-index:1;line-height:1.6}
+
+/* floating */
+.fbadge{position:absolute;background:rgba(244,244,241,.92);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:12px;padding:10px 14px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.fbadge.b1{top:14%;right:24px;animation:fl 4s ease-in-out infinite}
+.fbadge.b2{bottom:28%;left:20px;animation:fl 4s ease-in-out infinite 1.8s}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.fbadge .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;flex-shrink:0}
+.fbadge .ico{font-size:15px}
+
+/* SECTIONS */
+.sec{max-width:1100px;margin:0 auto;padding:90px 3rem}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);display:flex;align-items:center;gap:12px;margin-bottom:.75rem}
+.sec-label::before{content:'';width:20px;height:1px;background:var(--mid)}
+.sec-sub{font-size:11px;color:var(--mid);margin-bottom:3rem;padding-left:32px;letter-spacing:.04em}
+.sec-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.025em;line-height:1.1;margin-bottom:3.5rem}
+.sec-title em{font-style:italic;color:var(--mid)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:4rem;align-items:start}
+.about-bio{font-size:15px;color:var(--mid);line-height:1.9}
+.about-bio p+p{margin-top:1rem}
+.about-bio strong{color:var(--ink);font-weight:600}
+.kv-list{display:flex;flex-direction:column}
+.kv{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv:first-child{border-top:1px solid var(--line)}
+.kv-k{color:var(--mid)}
+.kv-v{font-weight:600;text-align:right}
+.kv-v.ipk{color:var(--blue);font-size:15px}
+
+/* ORGANISASI */
+.org-grid{display:flex;flex-direction:column}
+.org-row{display:grid;grid-template-columns:140px 1fr auto;gap:1.5rem;align-items:start;padding:2rem 0;border-top:1px solid var(--line);transition:background .18s;border-radius:8px;padding-left:.75rem;margin-left:-.75rem}
+.org-row:last-child{border-bottom:1px solid var(--line)}
+.org-row:hover{background:rgba(17,17,16,.025)}
+.org-period{font-size:12px;color:var(--mid);padding-top:3px;line-height:1.5}
+.org-body h3{font-size:15px;font-weight:600;margin-bottom:3px}
+.org-unit{font-size:13px;color:var(--blue);font-weight:500;margin-bottom:8px}
+.org-desc{font-size:13px;color:var(--mid);line-height:1.7}
+.org-badge{padding:5px 12px;background:var(--cream2);border:1px solid var(--line);border-radius:100px;font-size:11px;font-weight:600;color:var(--mid);white-space:nowrap;align-self:flex-start;margin-top:3px}
+
+/* KEPANITIAAN */
+.pan-list{display:flex;flex-direction:column;gap:0}
+.pan-row{display:flex;align-items:center;gap:1.5rem;padding:1.5rem 0;border-top:1px solid var(--line);transition:all .18s;cursor:default}
+.pan-row:last-child{border-bottom:1px solid var(--line)}
+.pan-row:hover .pan-n{color:var(--blue)}
+.pan-n{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--line);min-width:56px;transition:color .3s;line-height:1;letter-spacing:-.02em}
+.pan-info{flex:1}
+.pan-name{font-size:14px;font-weight:600;margin-bottom:3px}
+.pan-role{font-size:12px;color:var(--mid)}
+.pan-yr{font-size:11px;font-weight:600;color:var(--mid);padding:4px 12px;border:1px solid var(--line);border-radius:100px;white-space:nowrap}
+
+/* SKILL */
+.skill-block{display:flex;flex-direction:column;gap:2.5rem}
+.sg-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:14px}
+.sk-wrap{display:flex;flex-wrap:wrap;gap:10px}
+.sk{padding:9px 20px;background:var(--white);border:1px solid var(--line);border-radius:100px;font-size:13px;font-weight:500;cursor:default;transition:all .22s;transform-style:preserve-3d}
+.sk:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 6px 18px rgba(17,17,16,.08)}
+.sk.highlight{background:var(--blue-l);border-color:#bcd2c3;color:var(--blue)}
+.sk.ongoing{background:#fefce8;border-color:#fde68a;color:#92400e}
+
+/* CERT */
+.cert-list{display:flex;flex-direction:column}
+.cert-row{display:flex;align-items:center;gap:1.5rem;padding:1.5rem 0;border-top:1px solid var(--line);transition:all .2s;cursor:default}
+.cert-row:last-child{border-bottom:1px solid var(--line)}
+.cert-row:hover .cn{color:var(--ink)}
+.cn{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--line);min-width:52px;transition:color .3s;line-height:1}
+.ci{flex:1}
+.ci-name{font-size:14px;font-weight:600;margin-bottom:3px}
+.ci-by{font-size:12px;color:var(--mid)}
+.ci-yr{font-size:11px;font-weight:600;padding:4px 12px;border-radius:100px;white-space:nowrap}
+.ci-yr.gold{background:#fef9ec;border:1px solid #fde68a;color:var(--gold)}
+.ci-yr.blue{background:var(--blue-l);border:1px solid #bcd2c3;color:var(--blue)}
+.ci-yr.ongoing{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+
+/* CONTACT */
+.contact-card{background:var(--ink);color:var(--white);border-radius:24px;overflow:hidden;position:relative}
+.contact-card::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(95,130,112,.3) 0%,transparent 65%);pointer-events:none}
+.cc-inner{padding:3.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;position:relative;z-index:1}
+.cc-left h2{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);letter-spacing:-.025em;line-height:1.1;margin-bottom:1rem}
+.cc-left h2 em{font-style:italic;opacity:.5}
+.cc-left p{font-size:14px;opacity:.6;line-height:1.8;max-width:320px}
+.lk-list{display:flex;flex-direction:column;gap:10px}
+.lk{display:flex;align-items:center;gap:14px;padding:13px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;text-decoration:none;color:var(--white);font-size:13px;font-weight:500;transition:all .2s}
+.lk:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.25);transform:translateX(4px)}
+.lk-ico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.lk-ico.em{background:rgba(95,130,112,.3)}
+.lk-ico.wa{background:rgba(37,211,102,.2)}
+.lk-ico.li{background:rgba(255,255,255,.14)}
+.lk-ico.ig{background:rgba(225,48,108,.2)}
+.lk-ico.cv{background:rgba(200,150,58,.2)}
+.lk-ico svg{width:14px;height:14px;fill:white}
+.lk-val{margin-left:auto;font-size:11px;opacity:.4}
+.lk-arr{margin-left:auto;opacity:.4;transition:transform .2s}
+.lk:hover .lk-arr{transform:translateX(3px);opacity:.8}
+
+.hero-photo{}
+.fbadge{z-index:2}
+.lk div{min-width:0}.lk div div{overflow-wrap:anywhere}
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.gal{margin:0;border-radius:18px;overflow:hidden;background:var(--white);border:1px solid var(--line);cursor:zoom-in;transition:box-shadow .3s}
+.gal img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.gal figcaption{padding:14px 18px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.gal figcaption span{font-size:12px;color:var(--mid)}
+.gal:hover{box-shadow:0 14px 34px rgba(17,17,16,.12)}
+#lb{position:fixed;inset:0;background:rgba(17,17,16,.88);display:none;align-items:center;justify-content:center;z-index:10000;padding:2rem;cursor:zoom-out}
+#lb.open{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:12px}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#111110}
+@property --mid{syntax:'<color>';inherits:true;initial-value:#6b6860}
+@property --line{syntax:'<color>';inherits:true;initial-value:#dddbd6}
+@property --white{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --cream{syntax:'<color>';inherits:true;initial-value:#f4f4f1}
+@property --cream2{syntax:'<color>';inherits:true;initial-value:#eeecea}
+@property --blue{syntax:'<color>';inherits:true;initial-value:#4b705e}
+@property --blue-l{syntax:'<color>';inherits:true;initial-value:#e5eee8}
+body{transition:--ink .9s ease,--mid .9s ease,--line .9s ease,--white .9s ease,--cream .9s ease,--cream2 .9s ease,--blue .9s ease,--blue-l .9s ease}
+body.dark{--cream:#ece7dc;--cream2:#e6e0d3;--white:#f9f7f2;--line:#d8d2c4}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.sec{position:relative;z-index:1}
+#loader{position:fixed;inset:0;background:#111110;color:#f4f4f1;font-family:'DM Serif Display',serif;z-index:20000;overflow:hidden;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#loader.out{transform:translateY(-100%)}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--blue);z-index:200}
+.blob{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(95,130,112,.13),transparent 65%);pointer-events:none;z-index:0}
+.dots{position:fixed;right:1.25rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+.dots a{width:8px;height:8px;border-radius:50%;background:var(--mid);opacity:.4;position:relative;transition:all .3s}
+.dots a.on{opacity:1;background:var(--ink);transform:scale(1.5)}
+.dots a::after{content:attr(data-t);position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:11px;opacity:0;white-space:nowrap;color:var(--ink);transition:opacity .2s}
+.dots a:hover::after{opacity:1}
+@keyframes chin{from{opacity:0;transform:translateY(45%)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.ch{display:inline-block;animation:chin .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms + 250ms);animation-play-state:paused}
+.hero-left>*{animation:up .8s ease both;animation-delay:calc(var(--d,0)*90ms + 300ms);animation-play-state:paused}
+.typed{font-size:15px;color:var(--blue);font-weight:500;margin:-.5rem 0 1.25rem;min-height:1.6em}
+.caret{display:inline-block;width:2px;height:1em;background:var(--blue);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.marq{overflow:hidden;padding:2.5rem 0;position:relative;z-index:1}
+.marq-in{white-space:nowrap;width:max-content;font-family:'DM Serif Display',serif;font-size:clamp(3rem,9vw,7.5rem);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--mid);will-change:transform}
+.hscroll{position:relative;z-index:1}
+.hs-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.hs-track{display:flex;flex:none;gap:1.5rem;padding:60px 3rem 0;will-change:transform}
+.hc-intro{flex:0 0 min(420px,80vw);display:flex;flex-direction:column;justify-content:center}
+.hc-intro .sec-title{margin-bottom:1.5rem}
+.hc-hint{font-size:13px;color:var(--mid)}
+.hc{flex:0 0 min(380px,82vw);min-height:440px;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:1.75rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;transition:transform .3s ease,box-shadow .3s}
+.hc:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.1)}
+.hc-n{font-family:'DM Serif Display',serif;font-size:3.4rem;line-height:1;color:var(--line)}
+.hc-b{display:flex;flex-direction:column;gap:.55rem}
+.hc img{width:100%;height:170px;object-fit:cover;border-radius:14px;cursor:zoom-in;margin-bottom:.3rem}
+.hc-tag{align-self:flex-start;font-size:11px;font-weight:600;padding:4px 12px;border-radius:100px;background:var(--blue-l);color:var(--blue)}
+.hc h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.4rem;line-height:1.2;letter-spacing:-.01em}
+.hc-org{font-size:13px;color:var(--mid)}.hc-d{font-size:13px;color:var(--mid);line-height:1.7}
+.hs-bar{position:absolute;left:3rem;right:3rem;bottom:2.2rem;height:2px;background:var(--line)}
+.hs-bar i{display:block;height:100%;width:0;background:var(--ink)}
+.soft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.soft{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--white);transition:box-shadow .3s}
+.soft:hover{box-shadow:0 12px 28px rgba(17,17,16,.1)}
+.soft b{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--line);font-weight:400}
+.soft h4{font-size:15px;margin:.4rem 0 .3rem}.soft p{font-size:12px;color:var(--mid);line-height:1.6}
+@media(max-width:900px){.dots{display:none}}
+@media(max-width:768px){.hs-stick{position:static;height:auto;overflow:visible}.hs-track{flex-direction:column;padding:60px 1.5rem 40px;transform:none!important}.hs-bar{display:none}.hc{flex:none;min-height:0}.hscroll{height:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero-right{overflow:hidden}
+.photo-wrap{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:.2s;animation-play-state:paused}
+@keyframes rise{from{opacity:0;transform:translateY(70px)}}
+body.ready .ch,body.ready .hero-left>*,body.ready .photo-wrap{animation-play-state:running}
+.ph-stage{position:relative;height:min(92%,600px);aspect-ratio:760/948;max-width:100%;transform-origin:50% 100%;transform:perspective(900px) translate3d(0,var(--py,0px),0) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .25s ease-out}
+.ph-arch{position:absolute;left:6%;right:6%;bottom:0;height:74%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#dbe6dd,#c7d6cb);transform:translate3d(var(--ax,0px),var(--ay,0px),0);transition:transform .3s ease-out}
+.ph-orb{position:absolute;width:20%;aspect-ratio:1;border-radius:50%;background:#ecdcc0;right:0;top:34%;opacity:.9;transform:translate3d(calc(var(--ax,0px)*-1.6),calc(var(--ay,0px)*-1.6),0);transition:transform .3s ease-out}
+.ph-stage .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:translate3d(var(--bx,0px),0,0);transition:transform .25s ease-out}
+.hc img{height:190px}
+.cert-thumb{width:112px;height:80px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;transition:transform .25s ease}
+.cert-thumb:hover{transform:scale(1.07) rotate(-1.5deg)}
+@media(max-width:768px){.cert-thumb{width:72px;height:52px}}
+.photo-wrap{align-items:center;padding:0 1.25rem}
+.ph-stage{height:min(86%,540px);aspect-ratio:4/5;max-width:100%;transform-origin:50% 50%;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#e8e6e1,#dad7d0);box-shadow:0 26px 60px rgba(40,40,30,.14)}
+.ph-stage::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#dce8df,#c4d6c9);opacity:0;transition:opacity .7s ease}
+.ph-stage::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,25%),rgba(255,255,255,.4),transparent 55%);opacity:0;transition:opacity .5s ease;pointer-events:none;z-index:2}
+.ph-stage:hover::before,.ph-stage:hover::after{opacity:1}
+.ph-stage .hero-photo{object-fit:cover;object-position:center bottom;filter:grayscale(1) contrast(1.06);transition:filter .7s ease,transform .25s ease-out}
+.ph-stage:hover .hero-photo{filter:grayscale(0) contrast(1)}
+.ph-label{position:absolute;left:14px;right:14px;bottom:14px;z-index:3;padding:11px 16px;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.01em;border-radius:100px;background:rgba(255,255,255,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink)}
+@media(hover:none){.ph-stage .hero-photo{filter:none}.ph-stage::before{opacity:1}}
+.hc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:.3rem}
+.hc-chips span{font-size:11px;padding:3px 10px;border:1px solid var(--line);border-radius:100px;color:var(--mid)}
+.sg-note{font-size:12px;color:var(--mid);margin:-6px 0 12px;line-height:1.6}
+.skill-block>.sg-note{margin:0 0 -.5rem}
+.cert-group{margin-bottom:2.5rem}.cert-group:last-child{margin-bottom:0}
+.ci-yr.plain{border:1px dashed var(--line);color:var(--mid)}
+.pj-intro{max-width:620px;font-size:15px;color:var(--mid);line-height:1.8;margin:-1.5rem 0 2.5rem}
+.pj-flow{display:flex;flex-direction:column;gap:12px}
+.pj{padding:22px 24px}
+.pj h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.35rem;margin:.7rem 0 .3rem}
+.pj p{font-size:13px;color:var(--mid);line-height:1.7;margin-bottom:.6rem}
+.pj-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pj-arrow{text-align:center;color:var(--mid);font-size:18px}.pj-arrow small{font-size:11px;margin-left:8px}
+.pj-out{border:1px dashed var(--mid);border-radius:18px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.pj-out b{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.35rem}.pj-out span{font-size:13px;color:var(--mid)}
+.pj-road{margin-top:3.5rem}
+.pj-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.pj-step{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--white);transition:transform .25s,box-shadow .3s}
+.pj-step:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(17,17,16,.1)}
+.pj-step b{display:block;font-size:13px}.pj-step i{display:block;font-style:normal;font-size:11px;color:var(--blue);margin:2px 0 6px;font-weight:600}.pj-step p{font-size:12px;color:var(--mid);line-height:1.55}
+@media(max-width:1000px){.pj-steps{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.pj-row{grid-template-columns:1fr}.pj-steps{grid-template-columns:1fr}}
+/* INTRO MOTION (5s) */
+.in-top{position:absolute;top:1.5rem;left:1.75rem;right:1.75rem;display:flex;justify-content:space-between;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:0}
+.in-stage{position:absolute;inset:0;display:grid;place-items:center;transition:transform .25s ease-out}
+.in-sc{grid-area:1/1;text-align:center;padding:0 1.5rem;max-width:100%}
+.in-ring{grid-area:1/1;width:min(64vmin,480px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(185,205,191,.26);position:relative;opacity:0}
+.in-ring::before{content:'';position:absolute;top:-5px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#b9cdbf}
+.lg{display:flex;align-items:baseline;justify-content:center;line-height:1;font-size:clamp(4.5rem,13vw,8rem)}
+.lg span{display:inline-block;opacity:0}
+.lg-d{color:#b9cdbf}
+.in-k{position:relative;width:fit-content;margin:0 auto;overflow:hidden;font-size:clamp(1.7rem,6vw,3.5rem);line-height:1.22;padding:0 .18em;letter-spacing:-.01em}
+.in-k span{opacity:0}
+.in-k2{font-style:italic;color:#b9cdbf}
+.in-k::before{content:'';position:absolute;inset:8% 0;background:#b9cdbf;transform:scaleX(0);transform-origin:left;z-index:1}
+.in-k2::before{background:#f4f4f1}
+.in-name{font-size:clamp(2.2rem,8.4vw,5.2rem);line-height:1.02;letter-spacing:-.03em}
+.in-name em{font-style:italic;color:#b9cdbf}
+.in-l{display:block;overflow:hidden;padding-bottom:.08em}
+.in-l>span{display:block;transform:translateY(110%)}
+.in-rule{display:block;width:72px;height:1px;background:#f4f4f1;margin:1.3rem auto 1rem;transform:scaleX(0)}
+.in-sub{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;opacity:0}
+.in-bot{position:absolute;left:1.75rem;right:1.75rem;bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.lg-n{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.2em;opacity:.6;font-variant-numeric:tabular-nums;min-width:2.2em}
+.lg-bar{flex:1;height:1px;background:rgba(244,244,241,.16);overflow:hidden}
+.lg-bar i{display:block;height:100%;width:100%;background:#f4f4f1;transform:scaleX(0);transform-origin:left}
+.in-skip{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f4f4f1;background:none;border:1px solid rgba(244,244,241,.28);border-radius:100px;padding:8px 16px;cursor:pointer;transition:background .2s,border-color .2s}
+.in-skip:hover,.in-skip:focus-visible{background:rgba(244,244,241,.1);border-color:rgba(244,244,241,.7);outline:none}
+#loader.play .in-top{animation:in-fade .6s ease both .3s}
+#loader.play .in-ring{animation:in-ring 5s linear both}
+#loader.play .lg-s{animation:in-flick .7s steps(1) both}
+#loader.play .lg-i{animation:in-up .5s cubic-bezier(.2,.8,.2,1) both .35s}
+#loader.play .lg-d{animation:in-drop .5s cubic-bezier(.3,1.7,.5,1) both .65s}
+#loader.play .in-a{animation:in-exit .35s cubic-bezier(.6,0,.8,.2) both 1.2s}
+#loader.play .in-k::before{animation:in-blk .7s cubic-bezier(.7,0,.2,1) both 1.5s}
+#loader.play .in-k span{animation:in-txt .7s steps(1) both 1.5s}
+#loader.play .in-k:nth-child(2)::before,#loader.play .in-k:nth-child(2) span{animation-delay:1.68s}
+#loader.play .in-k:nth-child(3)::before,#loader.play .in-k:nth-child(3) span{animation-delay:1.86s}
+#loader.play .in-b{animation:in-exit .35s cubic-bezier(.6,0,.8,.2) both 3s}
+#loader.play .in-l>span{animation:in-rise .8s cubic-bezier(.2,.8,.2,1) both 3.3s}
+#loader.play .in-l:nth-child(2)>span{animation-delay:3.45s}
+#loader.play .in-rule{animation:in-line .6s cubic-bezier(.7,0,.2,1) both 3.85s}
+#loader.play .in-sub{animation:in-fade .6s ease both 4s}
+#loader.play .lg-bar i{animation:in-bar 5s linear both}
+@keyframes in-fade{to{opacity:.6}}
+@keyframes in-ring{0%{opacity:0;transform:scale(.55) rotate(0)}8%{opacity:1}100%{opacity:1;transform:scale(1.08) rotate(320deg)}}
+@keyframes in-flick{0%{opacity:0}10%{opacity:1}24%{opacity:0}38%{opacity:1}52%{opacity:0}68%,100%{opacity:1}}
+@keyframes in-up{from{opacity:0;transform:translateY(45%)}to{opacity:1;transform:none}}
+@keyframes in-drop{from{opacity:0;transform:translateY(-130%)}to{opacity:1;transform:none}}
+@keyframes in-exit{to{opacity:0;transform:translateY(-36px) scale(.94)}}
+@keyframes in-blk{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}50.01%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes in-txt{0%{opacity:0}50%,100%{opacity:1}}
+@keyframes in-rise{to{transform:none}}
+@keyframes in-line{to{transform:scaleX(1)}}
+@keyframes in-bar{to{transform:scaleX(1)}}
+@media(max-width:600px){.in-top,.in-bot{left:1.1rem;right:1.1rem}.in-sub{letter-spacing:.14em;font-size:10px}}
+.pj-line{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.pj-line .pj{display:flex;flex-direction:column}.pj-line .pj .hc-tag{margin-top:auto;align-self:flex-start}.pj-line .hc-chips{margin-bottom:.9rem}
+.pj-no{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.pj-line>.pj-arrow{align-self:center}
+@media(max-width:900px){.pj-line{grid-template-columns:1fr}.pj-line>.pj-arrow{transform:rotate(90deg);justify-self:center}}
+/* ALIGN */
+.hs-track{align-items:stretch}
+.hc{justify-content:flex-start;gap:1rem}
+.hc-n{display:none}
+.hc{flex-basis:min(430px,84vw);min-height:0;padding:1.4rem}
+.hs-track{padding-top:76px;padding-bottom:28px}
+.hs-bar{bottom:1rem}
+.hc-b{flex:1;display:flex;flex-direction:column;gap:.5rem}
+.hc-b>img{order:-2;width:100%;height:clamp(140px,24vh,190px);object-fit:cover;border-radius:14px;margin:0 0 .35rem;flex:none}
+.hc h3{min-height:2.4em;display:flex;align-items:flex-end}
+.hc-org{min-height:2.9em}
+.hc-chips{margin-top:auto;padding-top:.4rem}
+.cert-row{display:grid;grid-template-columns:52px minmax(0,1fr) 112px 112px;gap:1.25rem;align-items:center}
+.cert-row .cert-thumb{grid-column:3}
+.cert-row .ci-yr{grid-column:4;justify-self:end;text-align:center}
+@media(max-width:768px){.hc-b>img{height:180px}.hc h3,.hc-org{min-height:0}.cert-row{grid-template-columns:36px minmax(0,1fr) 72px;gap:.75rem;row-gap:.5rem}.cert-row .cert-thumb{grid-column:3;grid-row:1}.cert-row .ci-yr{grid-column:2;grid-row:2;justify-self:start}}
+/* DIVIDER */
+.divline{max-width:1100px;margin:0 auto;border:none;border-top:1px solid var(--line)}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;font-size:12px;color:var(--mid);border-top:1px solid var(--line)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  #hero{grid-template-columns:1fr}.hero-right{height:360px;border-left:none;border-bottom:1px solid var(--line);order:-1}.fbadge{display:none}.ph-stage{height:92%}
+  .hero-left{padding:2rem 1.5rem 4rem}
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+  .cc-inner{grid-template-columns:1fr}
+  .org-row{grid-template-columns:1fr;gap:.5rem}
+  .sec{padding:60px 1.5rem}
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  .gal-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="loader" role="img" aria-label="Intro: Samuel Isatheo Farallesa portfolio">
+  <div class="in-top"><span>SI.</span><span>Portfolio — 2026</span></div>
+  <div class="in-stage">
+    <div class="in-ring"></div>
+    <div class="in-sc in-a"><div class="lg"><span class="lg-s">S</span><span class="lg-i">I</span><span class="lg-d">.</span></div></div>
+    <div class="in-sc in-b">
+      <p class="in-k"><span>Marketing Strategy</span></p>
+      <p class="in-k in-k2"><span>Digital Marketing</span></p>
+      <p class="in-k"><span>Market Research</span></p>
+    </div>
+    <div class="in-sc in-c">
+      <p class="in-name"><span class="in-l"><span>Samuel Isatheo</span></span><span class="in-l"><span><em>Farallesa</em></span></span></p>
+      <i class="in-rule"></i>
+      <p class="in-sub">Management Student · Universitas Negeri Malang</p>
+    </div>
+  </div>
+  <div class="in-bot"><span class="lg-n" id="lgn">00</span><div class="lg-bar"><i></i></div><button class="in-skip" type="button">Skip →</button></div>
+</div><div id="prog"></div><div class="blob" id="blob"></div>
+<div class="dots" id="dots"><a href="#hero" data-t="Home"></a><a href="#about" data-t="About"></a><a href="#org" data-t="Experience"></a><a href="#skill" data-t="Skills"></a><a href="#cert" data-t="Certifications"></a><a href="#contact" data-t="Contact"></a></div>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<nav>
+  <span class="nav-logo">Samuel Isatheo</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#org">Experience</a></li>
+    <li><a href="#skill">Skills</a></li>
+    <li><a href="#cert">Certifications</a></li>
+  </ul>
+  <a class="nav-pill" href="#contact">Contact →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><span class="hero-dot"></span> Bachelor of Management (Marketing) · Universitas Negeri Malang</div>
+    <p class="hero-hello">Hello, I’m</p>
+    <h1 class="hero-name">Samuel<br>Isatheo<br><em>Farallesa</em></h1>
+    <p class="typed"><span id="tp"></span><i class="caret"></i></p>
+    <div class="hero-meta">
+      <span class="hero-chip blue">Available for Internship</span>
+      <span class="hero-chip">Marketing Strategy</span>
+      <span class="hero-chip">Digital Marketing</span>
+      <span class="hero-chip">Market Research</span>
+    </div>
+    <p class="hero-desc">Management undergraduate at Universitas Negeri Malang, concentrating in Marketing Management. I’m interested in turning market research, consumer understanding, and data analysis into marketing strategies that can be put to work. Open to internships in Marketing, Digital Marketing, Business Development, and Market Research.</p>
+    <div class="hero-btns">
+      <a class="btn-ink" href="#contact">Contact me →</a>
+      <a class="btn-out" href="https://docs.google.com/document/d/1M88tcXTHg7ug1Y95AVSRyA6i1pflpwT6/edit?usp=sharing" target="_blank">Download CV</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hs-num">1</div><div class="hs-lbl">Active organization</div></div>
+      <div><div class="hs-num">3</div><div class="hs-lbl">Committees</div></div>
+      <div><div class="hs-num">3.77</div><div class="hs-lbl">GPA</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="photo-wrap">
+      <div class="ph-stage">
+        <img class="hero-photo" src="images/samuel-portrait.webp" alt="Samuel Isatheo Farallesa">
+        <div class="ph-label">Available for Internship</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="sec-label">About me</div>
+  <div class="sec-sub">About</div>
+  <div class="about-grid">
+    <div class="about-bio reveal">
+      <p>I’m a <strong>Bachelor of Management student at Universitas Negeri Malang</strong> (GPA 3.77) concentrating in Marketing Management. My focus is marketing strategy, consumer behavior, market research, and digital marketing.</p>
+      <p>I build these skills through practice. In my Digital Marketing course project, I worked as a marketing consultant on a campaign to grow MyBluebird app adoption. In P2MW UM 2026, I helped develop the SmartQu business concept. At <strong>KSPM</strong>, I work as a Research Analyst, which trains my data analysis and research.</p>
+      <p>Through committee work (Public Relations and Logistics) and competitions such as Investment Manager Program 2026, I learned to work in a team and decide based on data. I’m looking for an internship in Marketing, Digital Marketing, Business Development, or Market Research.</p>
+    </div>
+    <div class="kv-list reveal">
+      <div class="kv"><span class="kv-k">University</span><span class="kv-v">Universitas Negeri Malang</span></div>
+      <div class="kv"><span class="kv-k">Program</span><span class="kv-v">Bachelor of Management</span></div>
+      <div class="kv"><span class="kv-k">Concentration</span><span class="kv-v">Marketing Management</span></div>
+      <div class="kv"><span class="kv-k">GPA</span><span class="kv-v ipk">3.77 / 4.00</span></div>
+      <div class="kv"><span class="kv-k">Organization</span><span class="kv-v">KSPM UM</span></div>
+      <div class="kv"><span class="kv-k">Division</span><span class="kv-v">Research & Development</span></div>
+      <div class="kv"><span class="kv-k">Location</span><span class="kv-v">Malang, East Java</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-in" id="mq">Marketing ✦ Strategy ✦ Digital ✦ Market Research ✦ Business ✦ Marketing ✦ Strategy ✦ Digital ✦ Market Research ✦ Business ✦ </div></div>
+
+<!-- PENGALAMAN (horizontal scroll) -->
+<section id="org" class="hscroll">
+  <div class="hs-stick">
+    <div class="hs-track">
+<div class="hc-intro"><div class="sec-label">Experience</div><h2 class="sec-title">Projects & <em>Competitions</em></h2><p class="hc-hint">Scroll to continue →</p></div>
+<article class="hc"><span class="hc-n">01</span><div class="hc-b"><img src="images/bluebird-cover.jpg" alt="Cover of the digital marketing strategy document: Bluebird, MyBluebird adoption campaign" loading="lazy" style="object-position:center 62%"><span class="hc-tag">Academic Project · Gasal 2026/2027</span><h3>Bluebird: MyBluebird Adoption Campaign</h3><p class="hc-org">Digital Marketing course (NMNJ236030) · Group 2 · marketing consultant</p><p class="hc-d">App orders were stuck at around 40% of bookings. As a marketing consultant, I helped plan a campaign that moves street and partner-platform bookings to the MyBluebird app with Fixed Price and EZPoint, piloted in one city. Course project, not commissioned by Bluebird.</p><div class="hc-chips"><span>Customer Journey 5A</span><span>Channel & Budget</span><span>Campaign & Ads</span><span>Pilot City</span></div></div></article>
+<article class="hc"><span class="hc-n">02</span><div class="hc-b"><img src="images/p2mw-approval.jpg" alt="P2MW 2026 approval sheet, SmartQu (personal data blurred)" loading="lazy" style="object-position:center 14%"><span class="hc-tag">Passed Internal Selection · 2026</span><h3>P2MW Universitas Negeri Malang</h3><p class="hc-org">SmartQu — Smart Welfare Quail Cage · team member</p><p class="hc-d">Student Entrepreneurship Development Program (P2MW), Ditmawa UM. A quail-farming business built on an integrated cage system with stress control and automatic waste handling to raise egg productivity. Project scope: business plan and business model, market needs and potential customers, production and distribution planning, and marketing strategy.</p><div class="hc-chips"><span>Business Plan</span><span>Market & Customer</span><span>Production & Distribution</span><span>Marketing Strategy</span></div></div></article>
+<article class="hc"><span class="hc-n">03</span><div class="hc-b"><img src="images/imp-2026-finalist.jpg" alt="Finalist — Investment Manager Program 2026" loading="lazy"><span class="hc-tag">Finalist · 12 Sep 2026</span><h3>Investment Manager Program</h3><p class="hc-org">GIBEI FEB UM · virtual trading competition</p><p class="hc-d">Reached the final of Investment Manager Program 2026, a virtual trading competition held by GIBEI FEB UM at Universitas Negeri Malang. The theme, “Building Precise Analysis Amid Geopolitical Instability,” asked participants to base investment decisions on careful market analysis during uncertain global conditions.</p></div></article>
+<div class="hc-intro"><div class="sec-label">Experience</div><h2 class="sec-title">Organizations & <em>Committees</em></h2></div>
+<article class="hc"><span class="hc-n">04</span><div class="hc-b"><img src="images/kspm-research-team.jpg" alt="KSPM Research Analyst team" loading="lazy" style="object-position:center 46%"><span class="hc-tag">Current</span><h3>Staff Research & Development</h3><p class="hc-org">KSPM — Universitas Negeri Malang</p><p class="hc-d">Research Analyst Staff in the Research & Development division of KSPM, the capital market study group at FEB UM, working in a seven-person research team. My work covers market research, fundamental and capital market analysis, research writing, and turning data into insights for data-driven decisions.</p></div></article>
+<article class="hc"><span class="hc-n">05</span><div class="hc-b"><img src="images/ppm-2026.jpg" alt="PPM 2026 KSPM GIBEI UM" loading="lazy"><span class="hc-tag">2026 · 350 participants</span><h3>Public Relations — PPM 2026</h3><p class="hc-org">GI-BEI FEB UM · 30 Oct 2026</p><p class="hc-d">Public Relations committee member for Capital Market Training (Pelatihan Pasar Modal) 2026, held by GI-BEI FEB UM on 30 October 2026 for 350 participants. Speakers included Ms. Citta Mellissa, Head of the IDX East Java Representative Office, and Mr. Fajar, a trainer from Phintraco Sekuritas.</p></div></article>
+<article class="hc"><span class="hc-n">06</span><div class="hc-b"><img src="images/study-visit.jpg" alt="KSPM Study Visit × Company Visit group photo" loading="lazy"><span class="hc-tag">Committee · KSPM</span><h3>Logistics — Study Visit × Company Visit</h3><p class="hc-org">KSPM FEB UM</p><p class="hc-d">Logistics committee member for Study Visit × Company Visit, a visit program held by KSPM FEB UM. As part of the logistics team, I helped prepare and manage the equipment and supplies needed so the visit ran smoothly for all participants.</p></div></article>
+<article class="hc"><span class="hc-n">07</span><div class="hc-b"><img src="images/mini-course-2.jpg" alt="KSPM Mini Course 2 group photo" loading="lazy" style="object-position:center 40%"><span class="hc-tag">21 Nov 2026</span><h3>Public Relations — Mini Course 2</h3><p class="hc-org">KSPM · GIBEI FEB UM</p><p class="hc-d">Public Relations committee member for Mini Course 2, a capital market class held by KSPM FEB UM on 21 November 2026. The theme, “Surviving in the Hyperdynamic Market,” covered how investors can stay resilient when market conditions change quickly.</p></div></article>
+
+    </div>
+    <div class="hs-bar"><i></i></div>
+  </div>
+</section>
+
+<!-- SKILL -->
+<section class="sec" id="skill">
+  <div class="sec-label">Capabilities</div>
+  <div class="sec-sub">Skills & Tools</div>
+  <h2 class="sec-title">Skills & <em>Tools</em></h2>
+  <div class="skill-block">
+    <p class="sg-note">Competencies I am developing through projects and organizations, not a claim of expert level.</p>
+    <div><div class="sg-lbl">Marketing Skills</div><p class="sg-note">Developed through the Digital Marketing course project and P2MW.</p><div class="sk-wrap"><span class="sk">Marketing Strategy</span><span class="sk">Digital Marketing</span><span class="sk">Market Research</span><span class="sk">Consumer Behavior Analysis</span><span class="sk">Marketing Planning</span><span class="sk">Customer Journey (5A)</span><span class="sk">Campaign Planning</span><span class="sk">Marketing Budgeting</span></div></div>
+    <div><div class="sg-lbl">Data & Analytical Skills</div><p class="sg-note">Developed through KSPM and the Data Analyst certification currently in progress.</p><div class="sk-wrap"><span class="sk highlight">Microsoft Excel — Intermediate</span><span class="sk">Data Analysis</span><span class="sk">Business Analysis</span><span class="sk">Market Analysis</span><span class="sk">Research & Data Interpretation</span></div></div>
+    <div><div class="sg-lbl">Organizational & Soft Skills</div><div class="soft-grid"><div class="soft reveal"><b>01</b><h4>Communication</h4><p>Public Relations at PPM 2026 and KSPM Mini Course 2.</p></div><div class="soft reveal"><b>02</b><h4>Teamwork</h4><p>Worked across divisions in KSPM committees.</p></div><div class="soft reveal"><b>03</b><h4>Leadership</h4><p>Took on responsibility and initiative in division tasks and the research division.</p></div><div class="soft reveal"><b>04</b><h4>Partnership</h4><p>Built communication with external parties through PR work and Company Visit.</p></div><div class="soft reveal"><b>05</b><h4>Problem Solving</h4><p>Developed business plans and marketing strategy in the P2MW and Digital Marketing projects.</p></div></div></div>
+    <div><div class="sg-lbl">Languages</div><div class="sk-wrap"><span class="sk highlight">English — Pre-Advanced (score 457)</span></div></div>
+  </div>
+</section>
+
+<!-- CERT -->
+<section class="sec" id="cert">
+  <div class="sec-label">Achievements</div>
+  <div class="sec-sub">Credentials</div>
+  <h2 class="sec-title">Certifications & <em>Achievements</em></h2>
+  <div class="cert-group"><div class="sg-lbl">Competition Achievements</div><div class="cert-list"><div class="cert-row reveal"><div class="cn">01</div><div class="ci"><div class="ci-name">Finalist — Investment Manager Program 2026</div><div class="ci-by">Virtual trading competition · GIBEI FEB UM · 12 September 2026</div></div><img class="cert-thumb" src="images/cert-imp-2026.jpg" alt="Finalist certificate — Investment Manager Program 2026" loading="lazy"><div class="ci-yr gold">2026</div></div><div class="cert-row reveal"><div class="cn">02</div><div class="ci"><div class="ci-name">Passed Internal Selection — P2MW Universitas Negeri Malang 2026</div><div class="ci-by">Student Entrepreneurship Development Program (P2MW) · Ditmawa UM · SmartQu</div></div><img class="cert-thumb" src="images/p2mw-approval.jpg" alt="P2MW 2026 approval sheet (personal data blurred)" loading="lazy" style="object-position:center 14%"><div class="ci-yr blue">2026</div></div></div></div><div class="cert-group"><div class="sg-lbl">Certifications</div><div class="cert-list"><div class="cert-row reveal"><div class="cn">01</div><div class="ci"><div class="ci-name">English Proficiency Test (UKBIng) — Universitas Negeri Malang</div><div class="ci-by">Score 457 · August 2024</div></div><img class="cert-thumb" src="images/cert-ukbing.jpg" alt="UKBIng English proficiency test certificate, score 457" loading="lazy"><div class="ci-yr blue">Pre-Advanced</div></div><div class="cert-row reveal"><div class="cn">02</div><div class="ci"><div class="ci-name">Committee Certificate — Public Relations, PPM 2026</div><div class="ci-by">GIBEI FEB UM · 30 October 2026</div></div><img class="cert-thumb" src="images/cert-ppm-2026.jpg" alt="Committee certificate — PPM 2026 (Public Relations)" loading="lazy"><div class="ci-yr blue">2026</div></div></div></div><div class="cert-group"><div class="sg-lbl">Professional Development · Currently Developing</div><div class="cert-list"><div class="cert-row reveal"><div class="cn">01</div><div class="ci"><div class="ci-name">Data Analyst Certification</div><div class="ci-by">In progress</div></div><div class="ci-yr ongoing">Ongoing</div></div><div class="cert-row reveal"><div class="cn">02</div><div class="ci"><div class="ci-name">Advanced English test / certification</div><div class="ci-by">Development plan</div></div><div class="ci-yr plain">Target Dec 2026</div></div><div class="cert-row reveal"><div class="cn">03</div><div class="ci"><div class="ci-name">Digital Marketing training / certification</div><div class="ci-by">Development plan</div></div><div class="ci-yr plain">Target Dec 2026</div></div></div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="sec-label">Contact</div>
+  <div class="sec-sub">Get in touch</div>
+  <div class="contact-card" id="contactCard">
+    <div class="cc-inner">
+      <div class="cc-left">
+        <h2>Let’s<br><em>connect.</em></h2>
+        <p>Open to discussion, collaboration, and internship opportunities in Marketing, Digital Marketing, Business Development, and Market Research.</p>
+      </div>
+      <div class="lk-list">
+        <a class="lk" href="mailto:samuel.isatheo.2404136@students.um.ac.id">
+          <div class="lk-ico em"><svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></div>
+          <div><div style="font-weight:600">Email</div><div style="font-size:11px;opacity:.5">samuel.isatheo.2404136@students.um.ac.id</div></div>
+          <span class="lk-arr">→</span>
+        </a>
+        <a class="lk" href="https://wa.me/6281338257153" target="_blank" rel="noopener">
+          <div class="lk-ico wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></div>
+          <div><div style="font-weight:600">WhatsApp</div><div style="font-size:11px;opacity:.5">+62 813-3825-7153</div></div>
+          <span class="lk-arr">→</span>
+        </a>
+        <a class="lk" href="https://www.linkedin.com/in/samuel-isatheo-47a028324" target="_blank" rel="noopener">
+          <div class="lk-ico li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          <div><div style="font-weight:600">LinkedIn</div><div style="font-size:11px;opacity:.5">Samuel Isatheo Farallesa</div></div>
+          <span class="lk-arr">→</span>
+        </a>
+        <a class="lk" href="https://instagram.com/samuel_farallesa_" target="_blank" rel="noopener">
+          <div class="lk-ico ig"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+          <div><div style="font-weight:600">Instagram</div><div style="font-size:11px;opacity:.5">@samuel_farallesa_</div></div>
+          <span class="lk-arr">→</span>
+        </a>
+        <a class="lk" href="https://docs.google.com/document/d/1M88tcXTHg7ug1Y95AVSRyA6i1pflpwT6/edit?usp=sharing" target="_blank" rel="noopener">
+          <div class="lk-ico cv"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+          <div><div style="font-weight:600">Download CV</div><div style="font-size:11px;opacity:.5">Google Drive</div></div>
+          <span class="lk-arr">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Samuel Isatheo Farallesa · Universitas Negeri Malang</footer>
+
+<div id="lb"><img alt=""></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animR(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animR)})();
+document.querySelectorAll('a,button,.sk').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hov'));
+});
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>{e.target.classList.add('in')},e.target.dataset.delay||0);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.dataset.delay=i%4*80;obs.observe(el)});
+
+// 3D TILT skill pills
+document.querySelectorAll('.sk').forEach(p=>{
+  p.addEventListener('mousemove',e=>{
+    const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    p.style.transform=`translateY(-3px) rotateX(${-y*14}deg) rotateY(${x*14}deg)`;
+  });
+  p.addEventListener('mouseleave',()=>{p.style.transition='all .4s ease';p.style.transform=''});
+  p.addEventListener('mouseenter',()=>{p.style.transition='transform .08s ease-out'});
+});
+
+// 3D TILT contact card
+const cc=document.getElementById('contactCard');
+cc.addEventListener('mousemove',e=>{
+  const r=cc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  cc.style.transition='transform .08s ease-out';
+  cc.style.transform=`perspective(1000px) rotateY(${x*8}deg) rotateX(${-y*5}deg) scale(1.005)`;
+});
+cc.addEventListener('mouseleave',()=>{cc.style.transition='transform .5s ease';cc.style.transform=''});
+// GALERI: tilt + lightbox
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.gal').forEach(g=>{
+  g.addEventListener('mousemove',e=>{const r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;g.style.transition='transform .1s ease-out';g.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`});
+  g.addEventListener('mouseleave',()=>{g.style.transition='transform .5s ease';g.style.transform=''});
+  g.addEventListener('click',()=>{lbi.src=g.querySelector('img').src;lb.classList.add('open')});
+});
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+// ===== v3: smooth scroll, intro, horizontal, transisi =====
+let lenis=null;
+if(window.Lenis){lenis=new Lenis({lerp:.09});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t&&lenis){e.preventDefault();lenis.scrollTo(t)}}));
+const loader=document.getElementById('loader');
+const stage=document.querySelector('.in-stage'),lgn=document.getElementById('lgn'),INTRO=5000;
+document.documentElement.style.overflow='hidden';if(lenis)lenis.stop();
+loader.addEventListener('mousemove',e=>{stage.style.transform=`translate(${(e.clientX/innerWidth-.5)*22}px,${(e.clientY/innerHeight-.5)*14}px)`});
+let went=false;function go(){if(went)return;went=true;document.documentElement.style.overflow='';if(lenis)lenis.start();loader.classList.add('out');document.body.classList.add('ready');setTimeout(()=>loader.remove(),1000)}
+function play(){if(went||loader.classList.contains('play'))return;loader.classList.add('play');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(go,400);return}
+  const t0=performance.now();setTimeout(go,INTRO);
+  (function cnt(){const q=Math.min(1,(performance.now()-t0)/(INTRO-150));lgn.textContent=String(Math.round(q*100)).padStart(2,'0');if(q<1&&!went)requestAnimationFrame(cnt)})();}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(play);setTimeout(play,700);
+loader.addEventListener('click',go);addEventListener('keydown',e=>{if(!went&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')){e.preventDefault();go()}});
+let nc=0;(function split(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--i',nc++);sp.textContent=ch;f.appendChild(sp)});c.replaceWith(f)}else if(c.nodeName==='EM')split(c)})})(document.querySelector('.hero-name'));
+document.querySelectorAll('.hero-left>*').forEach((e,i)=>e.style.setProperty('--d',i));
+const ph=['Management Student · UM','Marketing Strategy','Digital Marketing','Market Research','Available for Internship'],tp=document.getElementById('tp');let pi=0,ci=0,dl=false;
+(function type(){const w=ph[pi];ci+=dl?-1:1;tp.textContent=w.slice(0,ci);let t=dl?35:70;if(!dl&&ci===w.length){dl=true;t=1400}else if(dl&&ci===0){dl=false;pi=(pi+1)%ph.length;t=350}setTimeout(type,t)})();
+const blob=document.getElementById('blob');let bx=innerWidth/2,by=innerHeight/2,tx=bx,ty=by;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
+(function b(){bx+=(tx-bx)*.05;by+=(ty-by)*.05;blob.style.transform=`translate(${bx-260}px,${by-260}px)`;requestAnimationFrame(b)})();
+const hp=document.querySelector('.ph-stage'),hl=document.querySelector('.hero-left'),hr=document.querySelector('.hero-right');
+hr.addEventListener('mousemove',e=>{const r=hr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hp.style.setProperty('--ry',x*9+'deg');hp.style.setProperty('--rx',-y*6+'deg');hp.style.setProperty('--ax',-x*30+'px');hp.style.setProperty('--ay',-y*18+'px');hp.style.setProperty('--bx',x*10+'px')});
+hr.addEventListener('mouseleave',()=>{['--ry','--rx'].forEach(k=>hp.style.setProperty(k,'0deg'));['--ax','--ay','--bx'].forEach(k=>hp.style.setProperty(k,'0px'))});
+const hs=document.getElementById('org'),tr=hs.querySelector('.hs-track'),bar=hs.querySelector('.hs-bar i'),mq=document.getElementById('mq'),prog=document.getElementById('prog');
+const secs=['hero','about','org','skill','cert','contact'].map(id=>document.getElementById(id)),dots=[...document.querySelectorAll('#dots a')];
+function hsSize(){hs.style.height=innerWidth<=768?'':(tr.scrollWidth-innerWidth+innerHeight)+'px'}
+function onScroll(){
+  const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(y/H*100)+'%';
+  if(y<innerHeight*1.2){hp.style.setProperty('--py',y*.1+'px');hl.style.opacity=Math.max(0,1-y/(innerHeight*.85))}
+  const mr=mq.getBoundingClientRect();mq.style.transform=`translateX(${-(innerHeight-mr.top)*.35}px)`;
+  if(innerWidth>768){const max=tr.scrollWidth-innerWidth,p=Math.min(1,Math.max(0,(y-hs.offsetTop)/(hs.offsetHeight-innerHeight)));tr.style.transform=`translateX(${-p*max}px)`;bar.style.width=p*100+'%'}
+  const mid=y+innerHeight/2;let cur=0;secs.forEach((s,i)=>{if(s.offsetTop<=mid)cur=i});
+  dots.forEach((d,i)=>d.classList.toggle('on',i===cur));
+  document.body.classList.toggle('dark',secs[cur].id==='org');
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{hsSize();onScroll()});addEventListener('load',()=>{hsSize();onScroll()});hsSize();onScroll();
+document.querySelectorAll('.btn-ink,.btn-out,.nav-pill').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+document.querySelectorAll('.soft').forEach(g=>{
+  g.addEventListener('mousemove',e=>{const r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;g.style.transition='transform .1s ease-out';g.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-3px)`});
+  g.addEventListener('mouseleave',()=>{g.style.transition='transform .5s ease';g.style.transform=''})});
+document.querySelectorAll('.hc img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lb.classList.add('open')}));
+document.querySelectorAll('.cert-thumb').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lb.classList.add('open')}));
+hp.addEventListener('mousemove',e=>{const r=hp.getBoundingClientRect();hp.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');hp.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+</script>
+</body>
+</html>
